@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* iOS safe area */
+:root {
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-top: env(safe-area-inset-top, 0px);
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 214 32% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 214 32% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 214 32% 14%;
+
+    /* Sky blue — Fiji flag inspired */
+    --primary: 198 78% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Very light blue — secondary surfaces */
+    --secondary: 198 55% 94%;
+    --secondary-foreground: 214 30% 20%;
+
+    --muted: 210 18% 97%;
+    --muted-foreground: 214 16% 48%;
+
+    --accent: 38 55% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 18% 90%;
+    --input: 210 18% 90%;
+    --ring: 198 78% 40%;
+    --radius: 0.75rem;
+
+    --chart-1: 198 78% 40%;
+    --chart-2: 16 85% 55%;
+    --chart-3: 142 71% 35%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 214 30% 40%;
+
+    --fiji-blue: 198 78% 40%;
+    --fiji-gold: 42 56% 48%;
+    --fiji-navy: 218 47% 19%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  .font-serif {
+    font-family: var(--font-serif, Georgia, serif);
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
+
+.pb-safe {
+  padding-bottom: max(0.625rem, var(--safe-area-bottom));
+}
+@media (display-mode: standalone) {
+  body { padding-top: var(--safe-area-top); }
+}
+
+/* ── Animations ────────────────────────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(198 78% 40% / 0.3); }
+  50%       { box-shadow: 0 0 0 8px hsl(198 78% 40% / 0); }
+}
+
+.animate-fade-in        { animation: fade-in 0.4s ease-out both; }
+.animate-scale-in       { animation: scale-in 0.3s ease-out both; }
+.animate-slide-in-right { animation: slide-in-right 0.4s ease-out both; }
+.animate-pulse-glow     { animation: pulse-glow 2s infinite; }
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ── Gradients ─────────────────────────────────────────────────────── */
+.bg-ocean-gradient {
+  background: linear-gradient(135deg, hsl(198, 78%, 34%) 0%, hsl(205, 75%, 46%) 100%);
+}
+.bg-sunset-gradient {
+  background: linear-gradient(135deg, hsl(16, 85%, 55%) 0%, hsl(38, 92%, 55%) 100%);
+}
+.bg-tropical-gradient {
+  background: linear-gradient(135deg, hsl(142, 60%, 38%) 0%, hsl(198, 65%, 42%) 100%);
+}
+.bg-fiji-blue-gradient {
+  background: linear-gradient(135deg, hsl(198, 78%, 40%) 0%, hsl(210, 72%, 52%) 100%);
+}
+.bg-hero-gradient {
+  background: linear-gradient(160deg, hsl(218, 50%, 14%) 0%, hsl(218, 45%, 22%) 45%, hsl(198, 60%, 30%) 100%);
+}
+.bg-gold-gradient {
+  background: linear-gradient(135deg, hsl(42, 56%, 42%) 0%, hsl(38, 70%, 58%) 100%);
+}
+
+/* ── Card & interaction ────────────────────────────────────────────── */
+.card-hover {
+  @apply transition-all duration-200 hover:shadow-md hover:-translate-y-0.5;
+}
+
+/* ── Progress bar ──────────────────────────────────────────────────── */
+.progress-bar {
+  @apply h-2 rounded-full bg-muted overflow-hidden;
+}
+.progress-bar-fill {
+  @apply h-full rounded-full transition-all duration-500;
+  background: linear-gradient(90deg, hsl(198, 78%, 40%), hsl(205, 75%, 52%));
+}
+
+/* ── Audio button ──────────────────────────────────────────────────── */
+.text-fiji-blue           { color: hsl(198, 78%, 40%); }
+.bg-fiji-blue             { background-color: hsl(198, 78%, 40%); }
+.bg-fiji-blue\/10         { background-color: hsl(198 78% 40% / 0.10); }
+.bg-fiji-blue\/20         { background-color: hsl(198 78% 40% / 0.20); }
+.shadow-fiji-blue\/30     { --tw-shadow-color: hsl(198 78% 40% / 0.30); }
